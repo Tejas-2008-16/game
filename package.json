@@ -1,0 +1,26 @@
+{
+  "name": "rally-frontier",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RALLY FRONTIER - a 3D rally racing game for HTML5",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "server": "node server/index.mjs",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "ws": "^8.18.0",
+    "@types/ws": "^8.5.13",
+    "playwright": "^1.49.1"
+  }
+}

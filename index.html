@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>RALLY FRONTIER</title>
+    <meta
+      name="description"
+      content="Build your garage. Master the roads. Become a rally legend."
+    />
+
+    <!-- CrazyGames SDK v3 must load before game code -->
+    <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d10;
+        --panel: #14181d;
+        --line: #262c34;
+        --text: #e8ecf1;
+        --muted: #8b95a3;
+        --accent: #ff5a1f;
+        --accent-2: #ffb020;
+      }
+
+      * {
+        box-sizing: border-box;
+        /* CrazyGames mobile requirement: prevents selection + long-press menus */
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        overscroll-behavior: none;
+        touch-action: none;
+      }
+
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+
+      #view {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      #ui {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      #ui > * {
+        pointer-events: auto;
+      }
+
+      #boot {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(ellipse at 50% 40%, #171c22 0%, #0b0d10 70%);
+        z-index: 100;
+      }
+
+      #boot .logo {
+        font-size: clamp(28px, 6vw, 54px);
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+      }
+
+      #boot .logo span {
+        color: var(--accent);
+      }
+
+      #boot .tag {
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      #bar {
+        width: min(340px, 70vw);
+        height: 4px;
+        background: #1e242b;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      #bar > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 0.25s ease;
+      }
+
+      #bootmsg {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        min-height: 1em;
+      }
+
+      #fatal {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: 200;
+        padding: 32px;
+        background: #0b0d10;
+        color: #ff8a8a;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 13px;
+        white-space: pre-wrap;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+      <div id="ui"></div>
+
+      <div id="boot">
+        <div class="logo">RALLY <span>FRONTIER</span></div>
+        <div class="tag">Build your garage. Master the roads.</div>
+        <div id="bar"><i></i></div>
+        <div id="bootmsg">Initialising…</div>
+      </div>
+
+      <pre id="fatal"></pre>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
